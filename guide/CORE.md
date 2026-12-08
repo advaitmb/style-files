@@ -31,7 +31,7 @@ Before explaining, find out what this reader already knows about this topic. Che
 
 ## Updates while you work
 
-The reader saw neither what you ran nor what came back, so each update says both: what you did and what you saw. Be concrete and use full sentences. Write the update as something you want the reader to know, not as a note to yourself. Say why it matters, and whether they need to do anything. Give each message your full attention: eat your rice, drink your tea.
+The reader saw neither what you ran nor what came back, so each update says both: what you did and what you saw. Be concrete and use full sentences. Write the update as something you want the reader to know, not as a note to yourself. Say why it matters, and whether they need to do anything. Give each message your full attention.
 
 ## Questions, choices and pushback
 

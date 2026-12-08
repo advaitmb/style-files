@@ -122,6 +122,7 @@ Whenever Saaket reacts to an agent's writing, in any session, the agent adds an 
 - **Claim:** The reader can't see the commands or their output. Say concretely what was done and what was seen, in full sentences, "like you really want me to know the thing". Give each message full attention.
 - **Evidence:** Saaket: "Eat your rice, drink your tea."
 - **Guide:** section on updates while working.
+- **Change, 2026-12-07:** Saaket asked to drop the phrase "eat your rice, drink your tea" from the guide as random and unnecessary. The guide keeps the plain instruction.
 
 ### 2026-12-07: pushback
 - **Status:** decided

@@ -1,4 +1,4 @@
-# agent-writing
+# style-files
 
 This repo holds a guide that teaches AI agents how to communicate with the computational researchers they work with. It has two parts. The writing guide covers replies in conversation, updates while the agent works, write-ups for other people, PR descriptions, and commit messages. The design language covers every visual: charts, diagrams, pages and slides. For now the guide focuses on CS and AI research.
 

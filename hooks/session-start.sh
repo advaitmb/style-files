@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Emit guide/CORE.md as SessionStart additionalContext.
-# If AGENT_WRITING_RECORD names a training record file, also ask the agent to log the user's
+# If STYLE_FILES_RECORD names a training record file, also ask the agent to log the user's
 # reactions to its writing there.
 set -euo pipefail
 ROOT="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
@@ -12,7 +12,7 @@ import sys
 root = sys.argv[1]
 with open(os.path.join(root, "guide", "CORE.md")) as f:
     text = f.read().replace("{{ROOT}}", root)
-record = os.environ.get("AGENT_WRITING_RECORD")
+record = os.environ.get("STYLE_FILES_RECORD")
 if record:
     text += (
         "\n## Feedback on your writing\n\n"
