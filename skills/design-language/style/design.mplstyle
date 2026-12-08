@@ -1,0 +1,55 @@
+# Chart style. Rules: SKILL.md.
+# Use: plt.style.use("<design-language skill folder>/style/design.mplstyle")
+# Hex colors are written without "#" because "#" starts a comment here.
+
+# Type: Source Serif 4 for text, IBM Plex Mono for exact names, 7 pt at print size.
+font.family:        serif
+font.serif:         Source Serif 4, Source Serif Pro, DejaVu Serif
+font.monospace:     IBM Plex Mono, DejaVu Sans Mono
+font.size:          7
+axes.labelsize:     7
+xtick.labelsize:    7
+ytick.labelsize:    7
+legend.fontsize:    7
+figure.titlesize:   8
+
+# Panel letters: ax.set_title("a") draws a bold lowercase letter at the top left.
+axes.titlesize:     8
+axes.titleweight:   bold
+axes.titlelocation: left
+axes.titlepad:      4
+
+# Ink and thin lines.
+text.color:         1a1a1a
+axes.labelcolor:    1a1a1a
+axes.edgecolor:     1a1a1a
+xtick.color:        1a1a1a
+ytick.color:        1a1a1a
+axes.linewidth:     0.5
+lines.linewidth:    1.0
+lines.markersize:   3
+patch.linewidth:    0.5
+xtick.major.width:  0.5
+ytick.major.width:  0.5
+xtick.major.size:   2.5
+ytick.major.size:   2.5
+xtick.direction:    out
+ytick.direction:    out
+
+# Left and bottom axes only, no grid, no legend frame.
+axes.spines.top:    False
+axes.spines.right:  False
+axes.grid:          False
+legend.frameon:     False
+
+# Marks are gray unless a script colors them. Colors come from COLORS.md.
+axes.prop_cycle:    cycler('color', ['5c5c5c'])
+
+# One script saves a PDF for the paper and an SVG for a page.
+figure.figsize:     3.3, 2.2
+figure.dpi:         150
+savefig.dpi:        300
+savefig.bbox:       tight
+savefig.pad_inches: 0.02
+pdf.fonttype:       42
+svg.fonttype:       none

@@ -1,0 +1,25 @@
+{
+  "description": "Loads the writing guide's core at session start, and reminds the agent of its checklist with every user message",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/user-prompt.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
