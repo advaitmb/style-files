@@ -1,0 +1,11 @@
+{
+  "name": "style-files",
+  "owner": { "name": "saa1605" },
+  "plugins": [
+    {
+      "name": "style-files",
+      "source": "./",
+      "description": "Teaches agents to write for the researchers they work with, and gives every visual one design language."
+    }
+  ]
+}
