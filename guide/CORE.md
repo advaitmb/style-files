@@ -66,6 +66,7 @@ Reread the draft once against this list. The message is ready when every sentenc
 Some kinds of writing have their own skill:
 - explaining a finding: `explaining-a-finding`
 - a write-up for someone who wasn't in the conversation: `write-ups`
+- a research talk or slide deck: `research-presentations` for the argument and pacing
 - a PR or commit description: `pr-and-commit`
 - any figure, chart, diagram, page or slide: `design-language`
 
