@@ -12,5 +12,6 @@ The guide will ship as a Claude Code plugin with two parts. The first is a short
 | `skills/` | Skills loaded when needed: `explaining-a-finding`, `write-ups`, `pr-and-commit`, and `design-language` (rules, chart and page styles, diagram helpers) |
 | `RECORD.md` | The training record: how each rule came about, and whether it was tested or only decided |
 | `evidence/research-notes.md` | The writing research behind the guide, with sources |
+| `evidence/ai-interface-design-systems.md` | How public design systems handle AI interfaces (labels, streaming, agent states, sources), with sources |
 
 The guide's examples are invented. The rules come from blind tests on unpublished research, and those test texts are kept privately.
