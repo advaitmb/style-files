@@ -25,7 +25,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "skills", "design-language", "diagrams"))
 from pptx.dml.color import RGBColor  # noqa: E402
+import px  # noqa: E402
 from px import MUTED, deck, line, rect, slide, text  # noqa: E402
+
+# The paper is set in the ACM template (acmart), so the figure uses its fonts in place of the design language's:
+# Linux Libertine O for text and Inconsolata for the U and A names. px reads these names when it sets each run.
+px.SERIF, px.MONO = "Linux Libertine O", "Inconsolata"
 
 RED, GREEN, BAND = "e15759", "59a14f", "ececea"  # harm ✗ and benefit ✓ (COLORS.md); time band
 GLYPH_FONT = "DejaVu Sans"  # Source Serif 4 has no ✓ or ✗
@@ -47,7 +52,7 @@ class Panel:
         self.oy = py + HEAD + (H - HEAD - bh) / 2
 
     def header(self, letter, title, desc):
-        text(self.s, self.px, self.py, W, 13, [(letter + "  ", "b"), (title, "b")], 9, valign="t")
+        text(self.s, self.px, self.py, W, 13, [(letter + ".  ", "b"), (title, "b")], 9, valign="t")
         text(self.s, self.px, self.py + 14, W, 24, [(desc, "")], 7.5, MUTED, valign="t")
 
     def rect(self, x, y, w, h, *a, **k):
