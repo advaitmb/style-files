@@ -1,15 +1,16 @@
 """The framework's six propositions, drawn in the design language (skills/design-language).
 Saves impact-patterns.pptx next to this file: one slide, six panels. The caption lives with the paper, not on the slide:
 
-    Fig. 2. The framework's propositions, in the order they are numbered. Agreement: raters agree more on whether a
-    behavior occurred than on whether it was harmful; the bars are illustrative and report no data. Many Routes: several
-    distinct pathways lead to the same impact, so the absence of one pathway in a transcript does not show that the
-    impact is absent. Delayed Impact: an immediate change in the person can be part of how a later impact comes about.
-    Conjunction: some impacts arise only when a particular behavior of the person meets a particular behavior of the AI
-    system. Accumulation: harm can arise from a pattern across turns in which no single response would be judged
-    harmful. Conditionality: the same behavior of the AI system can lead to different impacts depending on facts about
-    the person (C = a condition). Each proposition is stated so that a study could produce evidence against it.
-    U = a behavior of the person; A = a behavior of the AI system.
+    Fig. 2. The framework's propositions, in the order they are numbered. (a) Agreement: raters agree more on whether
+    a behavior occurred than on whether it was harmful; the bars are illustrative. (b) Many Routes: several distinct
+    pathways lead to the same impact, so the absence of one pathway in a transcript does not show that the impact is
+    absent. (c) Delayed Impact: an immediate change in the person can be part of how a later impact comes about; the
+    gray band marks the later period. (d) Conjunction: some impacts arise only when a particular behavior of the
+    person meets a particular behavior of the AI system. (e) Accumulation: harm can arise from a pattern across turns
+    in which no single response would be judged harmful. (f) Conditionality: the same behavior of the AI system can
+    lead to different impacts depending on facts about the person (C = a condition). Each proposition is stated so
+    that a study could produce evidence against it. U = a behavior of the person; A = a behavior of the AI system. Red
+    with ✗ marks a harmful impact, and green with ✓ marks a beneficial or protective one.
 
 Contrast: all text is ink #1a1a1a (17.4:1) or secondary gray #5c5c5c (6.7:1, 5.7:1 on the time band); red and green
 color only the ✓/✗ marks and outlines, which need 3:1 (red 3.7:1, green 3.2:1).
