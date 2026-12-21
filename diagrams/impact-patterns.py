@@ -11,6 +11,9 @@ Saves impact-patterns.pptx next to this file: one slide, six panels. The caption
     the person (C = a condition). Each proposition is stated so that a study could produce evidence against it.
     U = a behavior of the person; A = a behavior of the AI system.
 
+Contrast: all text is ink #1a1a1a (17.4:1) or secondary gray #5c5c5c (6.7:1, 5.7:1 on the time band); red and green
+color only the ✓/✗ marks and outlines, which need 3:1 (red 3.7:1, green 3.2:1).
+
 Layout: every panel has the same header block, and each drawing is centered, both ways, in the same area below it.
 
     python diagrams/impact-patterns.py
@@ -20,7 +23,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "skills", "design-language", "diagrams"))
-from px import DIM, FAINT, MUTED, deck, line, rect, slide, text  # noqa: E402
+from pptx.dml.color import RGBColor  # noqa: E402
+from px import MUTED, deck, line, rect, slide, text  # noqa: E402
 
 RED, GREEN, BAND = "e15759", "59a14f", "ececea"  # harm ✗ and benefit ✓ (COLORS.md); time band
 GLYPH_FONT = "DejaVu Sans"  # Source Serif 4 has no ✓ or ✗
@@ -61,8 +65,11 @@ class Panel:
         if mark is None:
             return self.rect(x, y, w, OH, [(label, "")], 7.5)
         glyph, color = {"harm": ("✗", RED), "good": ("✓", GREEN)}[mark]
-        sh = self.rect(x, y, w, OH, [(glyph, ""), (" " + label, "")], 7.5, color=color)
-        sh.text_frame.paragraphs[0].runs[0].font.name = GLYPH_FONT
+        # Only the mark and the outline carry the color: red and green text on white is below 4.5:1, the marks are not.
+        sh = self.rect(x, y, w, OH, [(glyph, ""), (" " + label, "")], 7.5, outline=color, weight=1)
+        mark_run = sh.text_frame.paragraphs[0].runs[0]
+        mark_run.font.name = GLYPH_FONT
+        mark_run.font.color.rgb = RGBColor.from_string(color)
         return sh
 
 
@@ -76,11 +83,11 @@ tx, tw = 76, 120
 for k, (q, share) in enumerate([("Did it occur?", 0.84), ("Was it harmful?", 0.45)]):
     yy = k * 28
     a.text(0, yy - 1, 72, 12, [(q, "")], 7.5)
-    a.rect(tx, yy, tw, 10, outline=FAINT, weight=0.5)
+    a.rect(tx, yy, tw, 10, outline=MUTED, weight=0.5)
     a.rect(tx, yy, tw * share, 10, outline=MUTED, weight=0.5, fill=MUTED)
-a.text(tx, 44, tw, 10, [("low", "")], 7, DIM)
-a.text(tx, 44, tw, 10, [("high", "")], 7, DIM, align="r")
-a.text(tx, 60, tw, 12, [("Agreement between raters", "")], 7, DIM, align="c")
+a.text(tx, 44, tw, 10, [("low", "")], 7, MUTED)
+a.text(tx, 44, tw, 10, [("high", "")], 7, MUTED, align="r")
+a.text(tx, 60, tw, 12, [("Agreement between raters", "")], 7, MUTED, align="c")
 
 # b  Many Routes: three pathways join on one bus into one impact.
 b = Panel(s, 1, 178, 106)
@@ -92,7 +99,7 @@ for k, yy in enumerate(rows):
         b.actor("U", 0, yy); b.line(BW, cy, 34, cy)
     b.actor("A", 34, yy)
     b.line(34 + BW, cy, bus, cy)
-    b.text(64, yy - 11, 40, 10, [(f"pathway {k + 1}", "")], 7, DIM)
+    b.text(64, yy - 11, 40, 10, [(f"pathway {k + 1}", "")], 7, MUTED)
 b.line(bus, rows[0] + BH / 2, bus, rows[2] + BH / 2)
 b.line(bus, rows[1] + BH / 2, 116, rows[1] + BH / 2, arrow=True)
 b.outcome(116, rows[1] + BH / 2 - OH / 2, 62, "one impact")
@@ -126,14 +133,14 @@ d.line(jx, BH / 2, jx, 48 + BH / 2)
 d.text(jx + 4, jy - 12, 10, 10, [("+", "b")], 8)
 d.line(jx, jy, dx + 104, jy, arrow=True)
 d.outcome(dx + 104, jy - OH / 2, 62, "impact")
-d.text(0, 80, 172, 12, [("Neither behavior alone is expected to produce it.", "")], 7, DIM, align="c")
+d.text(0, 80, 172, 12, [("Neither behavior alone is expected to produce it.", "")], 7, MUTED, align="c")
 
 # e  Accumulation: the pattern across turns, not any one turn, leads to the harm.
 e = Panel(s, 4, 196, 62)
 e.header("e", "Accumulation",
          "Harm can arise from a pattern across turns in which no single response would be judged harmful.")
 fw, fh = 116, 62
-e.rect(0, 0, fw, fh, outline=DIM, weight=0.5, fill=None)
+e.rect(0, 0, fw, fh, outline=MUTED, weight=0.5, fill=None)
 e.text(8, 5, fw - 16, 10, [("Pattern across turns", "")], 7, MUTED, valign="t")
 step = (fw - 16 - 3 * BW) / 2 + BW
 for k in range(3):
