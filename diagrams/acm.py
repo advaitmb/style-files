@@ -230,3 +230,32 @@ def _lines(s, width, size=T_BODY):
         else:
             cur = t
     return n
+
+
+# --- Tokens named in diagrams/TOKENS.md that the drawing calls above don't already cover --------------------------
+def region_label(f, x, y, w, label, align="l"):
+    """The name of a region of a figure, such as "In the transcript": bold 7.5 pt ink."""
+    f.text(x, y, w, 10, [(label, "b")], T_BODY, INK, align=align)
+
+
+def boundary(f, x1, y1, x2, y2, label=None, label_at=None, align="r"):
+    """The transcript boundary: a dashed ink line, labeled in 7 pt ink."""
+    f.line(x1, y1, x2, y2, dash=True)
+    if label:
+        lx, ly, lw = label_at
+        f.text(lx, ly, lw, 9, label, T_SMALL, INK, align=align)
+
+
+def one_pathway(f, x, y, w, h):
+    """Steps that belong to one pathway only: a dashed secondary-gray frame."""
+    f.frame(x, y, w, h, dash=True)
+
+
+def pathway(f, x, y, w, h, label="Pathway", weight=0.75):
+    """A pathway, a hypothesis: an ink frame labeled with its name."""
+    f.frame(x, y, w, h, label, outline=INK, weight=weight)
+
+
+def condition_frame(f, x, y, w, h):
+    """A condition that applies to everything inside it: a purple frame."""
+    f.rect(x, y, w, h, outline=PURPLE, weight=1, fill=None)
