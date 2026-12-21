@@ -1,36 +1,73 @@
-"""The paper's figure design system on one page: every unit, its sample drawn by the same helpers the figures use,
-and its color, shape, stroke and type. Saves token_sheet.pptx, .pdf and .svg."""
-from acm import (AH, AW, BAND, INK, MUTED, OH, PAGE_W, T_BODY, T_SMALL, T_TITLE, Fig, boundary, card, condition_frame,
-                 export, one_pathway, pathway, region_label, tw, _lines)
+"""The paper's figure notation on one page: every unit, its sample drawn by the same helpers the figures use
+(notation.py), and its form. TOKENS.md records why each form was chosen. Saves token_sheet.pptx, .pdf and .svg."""
+from notation import (AH, AI, AW, BAND, GOOD, GOOD_MARK, HARM, HARM_MARK, INK, MISSING_W, MUTED, PAGE_W, PERSON, RULE,
+                      T_BODY, T_SMALL, T_TITLE, At, N, _lines, contrast, export, mw, tw)
 
-IMP = tw("impact") + 10
-SX, SW = 8, 92          # sample column
-NX, NW = 108, 96        # unit name column
-DX = 210                # spec column
+SX, SW = 6, 104        # sample column
+NX, NW = 116, 92       # unit name column
+DX = 214               # form column
 DW = PAGE_W - 6 - DX
 
 
-def arrow(a):
-    a.path([(0, 0), (30, 0), (30, 12), (60, 12)])
+def columns(a):
+    w = tw("During the conversation", T_SMALL) + 4
+    a.heading(0, 0, w, "During the conversation")
+    a.seg(w + 3, -2, w + 3, 12, color="b5b5b5", weight=0.5)
+    a.heading(w + 6, 0, 26, "Later")
+
+
+def guarded(a):
+    a.link([(0, 12), (64, 12)])
+    a.guard(32, 0.5, "if C")
+
+
+def evidence(ev, word=None):
+    def draw(a):
+        a.link([(0, 5), (90, 5)], ev)
+        if word:
+            a.on_link(45, 5, word)
+    return draw
 
 
 def joint(a):
     a.actor(0, 0, "U"); a.actor(0, 20, "A")
-    a.line(AW, AH / 2, 30, AH / 2); a.line(AW, 20 + AH / 2, 30, 20 + AH / 2); a.line(30, AH / 2, 30, 20 + AH / 2)
     mid = (AH / 2 + 20 + AH / 2) / 2
-    a.text(33, mid - 10, 8, 9, [("+", "b")], 8)
-    a.line(30, mid, 56, mid, arrow=True)
+    a.link([(AW, AH / 2), (30, AH / 2), (30, 20 + AH / 2), (AW, 20 + AH / 2)], head=False)
+    a.text(32, mid - 10, 8, 9, [("+", "b")], 8)
+    a.link([(30, mid), (56, mid)])
 
 
 def strength(a):
-    a.line(0, 2, 60, 2, arrow=True, weight=2.25)
-    a.line(0, 14, 60, 14, arrow=True)
+    a.link([(0, 2), (60, 2)], weight=2.5)
+    a.words(64, -3, 36, "stronger", color=MUTED)
+    a.link([(0, 15), (60, 15)], weight=0.75)
+    a.words(64, 10, 36, "weaker", color=MUTED)
 
 
-def timing(a):
-    a.rect(44, 0, 40, 24, outline=None, fill=BAND)
-    a.text(0, 7, 40, 9, "now", T_SMALL, MUTED, align="c")
-    a.text(44, 7, 40, 9, "later", T_SMALL, MUTED, align="c")
+def dots(a):
+    for i, filled in enumerate([True, False, True, False, True, False]):
+        a.dot(i * 7, 0, filled)
+
+
+def rows(a):
+    a.number(10, 6, 1); a.actor(10, -1.5, "A")
+    a.seg(0, 15, 50, 15, color=RULE, weight=0.5)
+    a.number(10, 23, 2); a.actor(10, 16.5, "A")
+    a.link([(10 + AW, 6), (52, 6)]); a.link([(10 + AW, 23), (52, 23)])
+    a.impact(52, -2, "", w=22, h=33)
+
+
+def pathway(a):
+    a.rect(0, 0, 100, 24)
+    a.text(5, 3, 90, 9, "Pathway, a hypothesis", T_SMALL, MUTED)
+    a.text(5, 12, 90, 9, "Each answer brings relief…", T_BODY)
+
+
+def claim(weight, words, outline=INK):
+    def draw(a):
+        a.rect(0, 0, 100, 16, weight=weight, outline=outline)
+        a.text(5, 3, 90, 9, words, T_BODY)
+    return draw
 
 
 def bars(a):
@@ -39,111 +76,119 @@ def bars(a):
         a.rect(0, k * 12, 80 * s, 7, outline=MUTED, weight=0.5, fill=MUTED)
 
 
-def legend(a):
-    a.actor(0, 0, "U")
-    a.text(AW + 4, 1, 60, 10, "the person", T_SMALL, INK)
-
-
-def heading(a):
-    a.text(0, 0, 90, 11, [("a.  ", "b"), ("Delayed Impact", "b")], T_TITLE)
-
-
-S = "Units"
+BW_U = mw("U") + tw("  Asks again") + 10
 ROWS = [
     ("Behaviors", None),
-    ("Behavior of the person", "U in a white box, 15 × 13 pt, with a 0.75 pt ink outline and the letter in Inconsolata "
-     "8 pt. No fill: only the letter tells the sides apart, and the caption defines it.", AW, AH,
+    ("Behavior of the person", f"An orange box (#{PERSON}) with a 0.75 pt ink outline and U in Inconsolata 8 pt, "
+     "deep enough to stand apart from the gray band in a gray printout. The hue is the cue to the side, and the "
+     "letter repeats it. Words on it are ink.", AW, AH,
      lambda a: a.actor(0, 0, "U")),
-    ("Behavior of the AI system", "A in the same box.", AW, AH, lambda a: a.actor(0, 0, "A")),
-    ("Either side or both", "B in the same box.", AW, AH, lambda a: a.actor(0, 0, "B")),
-    ("Missing behavior", "The same box with a dashed outline and a question mark: a behavior that did not occur.",
-     20, AH, lambda a: a.actor(0, 0, "A?", dash=True, w=20)),
-    ("Described behavior", "The same outline, with a 7 pt gray label naming the side and the behavior in 7.5 pt ink. "
-     "Used where a figure says what was done.", 88, 26,
-     lambda a: card(a.f, a.ox, a.oy, 88, 26, "User behavior", "Asks for reassurance", pad=4)),
-    ("Beyond the transcript", None),
-    ("State of the person", "An ellipse with a 0.75 pt secondary-gray outline. A step on the pathway that changes, "
-     "such as relief, trust or an urge.", tw("relief") + 18, OH, lambda a: a.state(0, 0, "relief")),
-    ("Condition", "A rectangle with a 1 pt purple outline. A fact about the person or situation that acts on a pathway "
-     "from outside it: C, not C, C = a.", AW, AH, lambda a: a.cond(0, 0, "C")),
-    ("Condition over a region", "A 1 pt purple frame around everything the condition applies to.", 60, 26,
-     lambda a: condition_frame(a.f, a.ox, a.oy, 60, 26)),
-    ("Impact", "A rectangle with a 0.75 pt ink outline: an impact whose direction is not stated.", IMP, OH,
-     lambda a: a.box(0, 0, "impact")),
-    ("Harmful impact", "A 1 pt red outline and a red cross. The words stay ink.", tw("harmful") + 18, OH,
-     lambda a: a.marked(0, 0, "harmful", "harm")),
-    ("Protective or beneficial", "A 1 pt green outline and a green check mark.", tw("protective") + 18, OH,
-     lambda a: a.marked(0, 0, "protective", "good")),
-    ("Timing", "A label, now or later. Where a figure compares times, a gray band #ececea covers the later stretch. "
-     "Color never shows timing.", 84, 24, timing),
-    ("Structure", None),
-    ("Link", "A 0.75 pt ink line, straight with right-angle bends, ending in a small arrowhead. A gray label names "
-     "the relation when it is not causal, such as turn after turn.", 60, 12, arrow),
+    ("Behavior of the AI system", f"A blue box (#{AI}). Every word on blue is ink: secondary gray on blue fails "
+     "4.5:1.", AW, AH, lambda a: a.actor(0, 0, "A")),
+    ("Described behavior", "The letter, then the words, on the side's color. Behaviors are described without a "
+     "verdict.", BW_U, 16, lambda a: a.behavior(0, 0, "U", "Asks again")),
+    ("Behavior that did not occur", "A white box named no A. It has no dash, because a dash means a candidate link.",
+     MISSING_W, AH, lambda a: a.actor(0, 0, "no A", missing=True, w=MISSING_W)),
+    ("The person, beyond the transcript", None),
+    ("State of the person", "A pale orange ellipse (#fef1e5) with an ink outline: a step on the pathway that "
+     "changes, such as relief, trust or an urge.", tw("relief") + 26, 16, lambda a: a.state(0, 0, "relief")),
+    ("Impact on the person", "A double outline (0.75 pt, then 0.5 pt inset 2 pt). White when the figure does not "
+     "say whether it harms or helps, and every key names it so: impact, harm or benefit not stated.",
+     tw("impact") + 12, 17, lambda a: a.impact(0, 0, "impact")),
+    ("Harmful impact", "A red tint (#f8d5d6) and a red cross (#b8322f). The words stay ink.", tw("harmful") + 22,
+     17, lambda a: a.impact(0, 0, "harmful", "harm")),
+    ("Protective or beneficial", "A teal tint (#d6e9e8) and a teal check mark (#2f7f79). Red and teal, not red and "
+     "green, so that readers with red-green color blindness can tell them apart; the mark and the word carry the "
+     "difference in gray.", tw("protective") + 22, 17, lambda a: a.impact(0, 0, "protective", "good")),
+    ("Where and when", None),
+    ("In the transcript", "A gray band (#ececea) behind what the transcript records, named in bold at its top left. "
+     "What is outside the band is not in the transcript, and the figure says so in words.", 100, 22,
+     lambda a: a.band(0, 0, 100, 22, "In the transcript")),
+    ("When the impact happens", "Columns headed During the conversation and Later, divided by a 0.5 pt rule. A "
+     "figure with no timeline puts the word in the impact's label: protective, now; harmful, later.",
+     tw("During the conversation", T_SMALL) + 36, 10, columns),
+    ("Conditions and people", None),
+    ("Condition", "[if C] in 7 pt ink, on the link it governs: above a horizontal link, beside a vertical one. The "
+     "same brackets say only if C, unless C, if C = a, if not C, more often if C.", 64, 14, guarded),
+    ("Whom the claim is about", "A line under the figure defines C, says whether it is known, and names the people "
+     "the claim says nothing about: People without C: the claim says nothing about them.", 100, 18,
+     lambda a: a.words(0, 0, 100, [("People without C: ", "b"), ("the claim says nothing about them.", "")])),
+    ("People", "Dots 5 pt across, one per person: filled with C, hollow without.", 40, 5, dots),
+    ("Links and evidence", None),
+    ("Link", "A 1 pt line with right-angle bends and a small arrowhead: leads to. Where a figure rates no evidence, "
+     "every link is drawn this way and the key says leads to (evidence not rated).", 90, 10, evidence(None)),
+    ("Supported", "A solid ink link.", 90, 10, evidence("supported")),
+    ("Candidate", "A gray (#5c5c5c) link in long dashes, with the word candidate set on it in italic.", 90, 10,
+     evidence("candidate", "candidate")),
+    ("Contested", "A gray link in round dots, three times as far apart as they are wide, with the word contested set "
+     "on it. Pattern, color and word say the same thing, so the rating survives a gray printout.", 90, 10,
+     evidence("contested", "contested")),
     ("Joint cause", "Lines from each behavior meet on one bus, marked +, before a single arrow.", 56, 33, joint),
-    ("Strength", "Line weight: 2.25 pt for the stronger pathway, 0.75 pt for the other.", 60, 16, strength),
-    ("Pathway", "A 0.75 pt ink frame with a 7 pt gray label, holding the steps of one hypothesis.", 70, 26,
-     lambda a: pathway(a.f, a.ox, a.oy, 70, 26)),
-    ("Group", "A 0.5 pt secondary-gray frame with a gray label naming what it holds: the transcript, a pattern "
-     "across turns, shared steps.", 70, 26, lambda a: a.frame(0, 0, 70, 26, "Shared steps")),
-    ("One pathway only", "A 0.5 pt dashed secondary-gray frame around the steps that belong to one pathway.", 40, 22,
-     lambda a: one_pathway(a.f, a.ox, a.oy, 40, 22)),
-    ("Evidence and claims", None),
-    ("Evidence tag", "A box 11 pt high with a 0.75 pt brown outline and 7 pt ink text, on the part it describes. "
-     "Words: detected in transcript, measured in people, unknown unless specified, candidate, supported, contested.",
-     tw("supported", T_SMALL) + 8, 11, lambda a: a.tag(0, 0, "supported")),
-    ("Claim a result supports", "A box with a 0.75 pt ink outline.", 88, 16,
-     lambda a: card(a.f, a.ox, a.oy, 88, 16, None, "A behavior occurred", pad=4)),
-    ("Highlight", "A 1.75 pt outline on the one part a figure points to, such as the strongest claim.", 88, 16,
-     lambda a: card(a.f, a.ox, a.oy, 88, 16, None, "Exposed to a route", weight=1.75, pad=4)),
-    ("Claim it cannot support", "A box with a 0.5 pt secondary-gray outline.", 88, 16,
-     lambda a: card(a.f, a.ox, a.oy, 88, 16, None, "The impact occurred", outline=MUTED, weight=0.5, pad=4)),
-    ("Transcript boundary", "A 0.75 pt dashed ink line labeled transcript ends. A dashed line always means a limit or "
-     "boundary; a dashed box means one pathway only or a missing behavior.", 84, 14,
-     lambda a: boundary(a.f, a.ox, a.oy + 12, a.ox + 84, a.oy + 12, "transcript ends", (a.ox, a.oy, 84))),
+    ("Strength", "Line weight, 2.5 pt against 0.75 pt, with the words stronger and weaker.", 100, 22, strength),
+    ("Pathways", None),
+    ("One row per pathway", "Each pathway on its own row, numbered in bold at its first step, with a 0.5 pt rule "
+     "between rows. A step drawn across rows is one they share.", 74, 31, rows),
+    ("Pathway as a hypothesis", "A 0.75 pt ink frame with a 7 pt gray label, holding a pathway stated in words.",
+     100, 24, pathway),
+    ("Claims a result can support", None),
+    ("Claim a result supports", "A box with a 0.75 pt ink outline.", 100, 16,
+     claim(0.75, "1. A behavior occurred")),
+    ("The strongest such claim", "A 1.75 pt outline: the one part a figure points to.", 100, 16,
+     claim(1.75, "4. Exposed to a route")),
+    ("Claim it cannot support", "A box with a 0.5 pt secondary-gray outline.", 100, 16,
+     claim(0.5, "5. The impact occurred", MUTED)),
     ("Type and layout", None),
-    ("Panel heading", "Libertine bold 8.5 pt, ink. A lowercase letter with a period, then the title.", 90, 11, heading),
-    ("Description", "Libertine 7.5 pt, secondary gray #5c5c5c, under the heading.", 90, 9,
-     lambda a: a.text(0, 0, 90, 9, "Several pathways lead to", T_BODY, MUTED)),
-    ("Label or note", "Libertine 7 pt, secondary gray. The smallest text in any figure.", 90, 9,
-     lambda a: a.text(0, 0, 90, 9, "over repeated cycles", T_SMALL, MUTED)),
-    ("Region name", "Libertine bold 7.5 pt, ink, above the region it names.", 90, 10,
-     lambda a: region_label(a.f, a.ox, a.oy, 90, "In the transcript")),
+    ("Panel heading", "Libertine bold 8.5 pt, ink: a lowercase letter with a period, then the title.", 100, 11,
+     lambda a: a.text(0, 0, 100, 11, [("c.  ", "b"), ("Delayed Impact", "b")], T_TITLE)),
+    ("Description", "Libertine 7.5 pt, secondary gray #5c5c5c, under the heading.", 100, 9,
+     lambda a: a.text(0, 0, 100, 9, "Several pathways lead to", T_BODY, MUTED)),
+    ("Label or note", "Libertine 7 pt, secondary gray. The smallest text in any figure.", 100, 9,
+     lambda a: a.text(0, 0, 100, 9, "over repeated cycles", T_SMALL, MUTED)),
     ("Illustrative data", "Secondary-gray bars on a 0.5 pt track. The caption says the data are illustrative.", 80,
      19, bars),
-    ("Legend", "A row above the panels: each unit's sample, then 7 pt ink words.", 70, AH, legend),
+    ("Key", "One to three rows above the panels: each unit's sample, then 7 pt ink words. A figure keys only the "
+     "units it uses.", 60, AH, lambda a: (a.actor(0, 0, "U"), a.text(AW + 4, 1, 60, 10, "person's behavior",
+                                                                       T_SMALL))),
 ]
 
+
+def ratio(fg, bg="ffffff"):
+    return f"{contrast(fg, bg):.1f}:1"
+
+
 if __name__ == "__main__":
-    # Measure first, then draw.
     y = 6 + 14 + 20
     layout = []
     for row in ROWS:
-        name, spec = row[0], row[1]
-        if spec is None:
+        if row[1] is None:
             layout.append((y + 4, row)); y += 18
             continue
-        h = max(row[3], _lines(spec, DW - 2) * 9.2) + 7
+        h = max(row[3], _lines(row[1], DW - 2) * 9.2) + 7
         layout.append((y, row)); y += h
-    foot = ("Every figure is drawn at 506 pt, the acmart text width, and placed at width=\\linewidth, so it prints at "
-            "1:1. No text is smaller than 7 pt. Text is ink #1a1a1a (17.4:1 on white) or secondary gray #5c5c5c "
-            "(6.7:1). Color appears only on outlines and marks, which need 3:1: purple #b07aa1 3.4:1, brown #9c755f "
-            "4.1:1, red #e15759 3.7:1, green #59a14f 3.2:1. Square corners and no shadows. The only fills are the time band and illustrative bars.")
+    foot = (f"Every figure is drawn at 506 pt, the acmart text width, and placed at width=\\linewidth, so it prints at "
+            f"1:1. No text is smaller than 7 pt. Contrast, computed by notation.contrast: ink #1a1a1a on white "
+            f"{ratio(INK)}, on orange {ratio(INK, PERSON)}, on blue {ratio(INK, AI)}, on the band {ratio(INK, BAND)}; "
+            f"secondary gray #5c5c5c on white {ratio(MUTED)}, on orange {ratio(MUTED, PERSON)}, on the band "
+            f"{ratio(MUTED, BAND)}, on the red tint {ratio(MUTED, HARM)}, on the teal tint {ratio(MUTED, GOOD)}, "
+            f"and on blue only {ratio(MUTED, AI)}, which is why nothing on blue is gray. Marks need 3:1: the red "
+            f"cross {ratio(HARM_MARK, HARM)} and the teal check {ratio(GOOD_MARK, GOOD)} on their tints. Square "
+            f"corners and no shadows.")
     H = y + 8 + _lines(foot, PAGE_W - 14) * 9.2 + 8
-    f = Fig(H)
-    f.text(6, 6, 400, 14, [("Figure design system", "b")], 10.5)
+    f = N(H)
+    f.text(6, 6, 400, 14, [("Figure notation", "b")], 10.5)
     f.text(6, 21, PAGE_W - 12, 10, "Each unit has one form in every figure of the paper. Samples are drawn by the "
            "same code as the figures.", T_BODY, MUTED)
     for y, row in layout:
         name, spec = row[0], row[1]
         if spec is None:
             f.text(6, y, 300, 10, [(name, "b")], T_TITLE)
-            f.line(6, y + 12, PAGE_W - 6, y + 12, color="d6d6d6", weight=0.5)
+            f.seg(6, y + 12, PAGE_W - 6, y + 12, color=RULE, weight=0.5)
             continue
         sw, sh, draw = row[2], row[3], row[4]
         rh = max(sh, _lines(spec, DW - 2) * 9.2)
-        from acm import At
         draw(At(f, SX + (SW - sw) / 2, y + (rh - sh) / 2))
-        f.text(NX, y + (rh - 9.2) / 2 if rh < 19 else y, NW, 10, [(name, "b")], T_SMALL + 0.5)
+        f.text(NX, y + (rh - 9.2) / 2 if rh < 19 else y, NW, 10 * _lines(name, NW - 2, T_SMALL + 0.5),
+               [(name, "b")], T_SMALL + 0.5)
         f.text(DX, y, DW, rh + 2, spec, T_BODY)
-    f.text(6, H - 8 - _lines(foot, PAGE_W - 14) * 9.2, PAGE_W - 12, 40, foot, T_BODY, MUTED)
+    f.text(6, H - 8 - _lines(foot, PAGE_W - 14) * 9.2, PAGE_W - 12, 60, foot, T_BODY, MUTED)
     export(f.save("token_sheet"))

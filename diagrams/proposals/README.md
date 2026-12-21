@@ -8,6 +8,8 @@ to choose from. Each notation draws the same three test figures, so only the not
 - `ink.py`, `hue.py` and `grid.py` draw the three notations; `out/` holds the slides, PDFs and 300 dpi PNGs.
 - `../study/round1.md` tests the current figures and the original drafts; `../study/round2.md` tests the three
   notations. The prompts, coded answers and tallies are in `../study/`.
+- The notation picked from these, unit by unit, is in `../TOKENS.md`; `../study/round3.md` tests it on all six
+  figures.
 
 ## The criteria
 

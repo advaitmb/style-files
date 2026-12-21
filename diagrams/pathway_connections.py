@@ -1,87 +1,106 @@
-"""Fig. 4 (fig:connections): how pathways connect. Saves pathway_connections.pptx, .pdf and .svg."""
-from acm import AH, AW, MUTED, OH, T_SMALL, Fig, export, panels, tw
-from pathway_shapes import legend
+"""Fig. 4 (fig:connections): how pathways connect, in the paper's notation (notation.py, TOKENS.md). Each pathway has
+a row, numbered at its first step; a step that pathways share spans their rows.
+Saves pathway_connections.pptx, .pdf and .svg."""
+from notation import AH, AW, IH, MUTED, PAGE_W, RULE, T_SMALL, N, export, key, panels, tw
 
-W, HEAD, AREA = 155, 30, 92
-IMP = tw("impact") + 10
-P = 4  # padding inside a dashed outline
+W, HEAD, AREA = 155, 30, 84
+X = 10       # the first step of a pathway that starts with U
+S = 10       # an arrow between two boxes
+AX = X + AW + S   # A, in every row
+H2 = 26      # row height with two rows
+H3 = 24      # row height with three rows
+
+# (a) Chain
+I1 = tw("impact 1") + 12
+GL = tw("[if impact 1]", T_SMALL) + 8
+CH_W = max(X + 2 * AW + 2 * S + I1, X + AW + GL + tw("impact 2") + 12)
 
 
 def chain(a):
-    # First pathway: U -> A -> impact.
-    a.frame(0, 0, 3 * P + AW * 2 + 20 + IMP + 6, OH + 2 * P, dash=True)
-    y = P + OH / 2
-    a.actor(P, y - AH / 2, "U"); a.line(P + AW, y, P + AW + 8, y, arrow=True)
-    a.actor(P + AW + 8, y - AH / 2, "A"); a.line(P + 2 * AW + 8, y, P + 2 * AW + 20, y, arrow=True)
-    ix = P + 2 * AW + 20
-    a.box(ix, P, "impact")
-    # Second pathway: C + A -> impact. Its condition is the first pathway's impact.
-    y2 = 46
-    a.frame(0, y2 - P - OH / 2, 3 * P + AW * 2 + 30 + IMP, OH + 2 * P, dash=True)
-    a.cond(P, y2 - AH / 2, "C")
-    a.text(P + AW + 1, y2 - 6, 8, 9, [("+", "b")], 8)
-    a.actor(P + AW + 10, y2 - AH / 2, "A"); a.line(P + 2 * AW + 10, y2, P + 2 * AW + 22, y2, arrow=True)
-    a.box(P + 2 * AW + 22, y2 - OH / 2, "impact")
-    a.path([(ix + IMP / 2, P + OH), (ix + IMP / 2, 26), (P + AW / 2, 26), (P + AW / 2, y2 - AH / 2)])
+    y1, y2 = H2 / 2, H2 + H2 / 2
+    a.number(X, y1, 1)
+    a.actor(X, y1 - AH / 2, "U")
+    a.link([(X + AW, y1), (AX, y1)])
+    a.actor(AX, y1 - AH / 2, "A")
+    a.link([(AX + AW, y1), (AX + AW + S, y1)])
+    a.impact(AX + AW + S, y1 - IH / 2, "impact 1")
+    a.seg(0, H2, CH_W, H2, color=RULE, weight=0.5)
+    a.number(X, y2, 2)
+    a.actor(X, y2 - AH / 2, "A")
+    a.link([(X + AW, y2), (X + AW + GL, y2)])
+    a.guard(X + AW + GL / 2, y2 - 11.5, "if impact 1")
+    a.impact(X + AW + GL, y2 - IH / 2, "impact 2")
 
 
-def meet_at_impact(a):
-    y1, y2 = P + AH / 2, 40 + P + AH / 2
-    a.frame(0, 0, AW + 2 * P, AH + 2 * P, dash=True)
-    a.actor(P, P, "A")
-    a.frame(0, 40, 2 * AW + 8 + 2 * P, AH + 2 * P, dash=True)
-    a.actor(P, 40 + P, "U"); a.line(P + AW, y2, P + AW + 8, y2, arrow=True); a.actor(P + AW + 8, 40 + P, "A")
-    bus = 64
-    a.line(P + AW, y1, bus, y1); a.line(P + 2 * AW + 8, y2, bus, y2); a.line(bus, y1, bus, y2)
-    mid = (y1 + y2) / 2
-    a.line(bus, mid, bus + 14, mid, arrow=True)
-    a.box(bus + 14, mid - OH / 2, "impact")
+# (b) Join at the impact
+JI_I = AX + AW + 26
+JI_W = JI_I + tw("impact") + 12
 
 
-def meet_partway(a):
-    ys = [0, 24, 48]
-    w2 = 2 * AW + 8 + 2 * P
+def join_impact(a):
+    ys = [H2 / 2, H2 + H2 / 2]
+    a.number(AX, ys[0], 1)
+    a.number(X, ys[1], 2)
+    a.actor(X, ys[1] - AH / 2, "U")
+    a.link([(X + AW, ys[1]), (AX, ys[1])])
+    for y in ys:
+        a.actor(AX, y - AH / 2, "A")
+        a.link([(AX + AW, y), (JI_I, y)])
+    a.seg(0, H2, JI_I - 4, H2, color=RULE, weight=0.5)
+    a.impact(JI_I, 3, "impact", w=JI_W - JI_I, h=2 * H2 - 6)
+    a.text(JI_I - 20, -9, JI_W - JI_I + 40, 9, "shared by 1 and 2", T_SMALL, MUTED, align="c")
+
+
+# (c) Join at a shared step
+TOP = 12                 # room for "shared by 1, 2 and 3"
+SX = AX + AW + 20        # the shared state
+SEW = tw("state") + 22   # its width
+SI = SX + SEW + 9        # the shared impact
+JS_W = SI + tw("impact") + 12
+
+
+def join_shared(a):
+    ys = [TOP + H3 / 2 + k * H3 for k in range(3)]
+    eh = 3 * H3 - 6
+    ecy = TOP + 1.5 * H3
     for k, y in enumerate(ys):
         if k == 1:
-            a.frame(0, y, w2, AH + 2 * P, dash=True)
-            a.actor(P, y + P, "U"); a.line(P + AW, y + P + AH / 2, P + AW + 8, y + P + AH / 2, arrow=True)
-            a.actor(P + AW + 8, y + P, "A")
+            a.number(X, y, 2)
+            a.actor(X, y - AH / 2, "U")
+            a.link([(X + AW, y), (AX, y)])
         else:
-            a.frame(AW + 8, y, AW + 2 * P, AH + 2 * P, dash=True)
-            a.actor(AW + 8 + P, y + P, "A")
-    bus = w2 + 6
-    cys = [y + P + AH / 2 for y in ys]
-    for cy in cys:
-        a.line(w2 - P, cy, bus, cy)
-    a.line(bus, cys[0], bus, cys[2])
-    mid = cys[1]
-    sw = tw("state") + 16
-    sx = bus + 12
-    a.frame(sx - 5, mid - OH / 2 - 14, sw + 10 + IMP + 10, OH + 19, "shared steps")
-    a.line(bus, mid, sx, mid, arrow=True)
-    a.state(sx, mid - OH / 2, "state", w=sw)
-    a.line(sx + sw, mid, sx + sw + 10, mid, arrow=True)
-    a.box(sx + sw + 10, mid - OH / 2, "impact")
+            a.number(AX, y, k + 1)
+        a.actor(AX, y - AH / 2, "A")
+        # The arrow ends on the ellipse's edge at this row's height.
+        dy = (y - ecy) / (eh / 2)
+        edge = SX + SEW / 2 - SEW / 2 * (1 - dy * dy) ** 0.5
+        a.link([(AX + AW, y), (edge, y)])
+    for k in (1, 2):
+        a.seg(0, TOP + k * H3, SX - 3, TOP + k * H3, color=RULE, weight=0.5)
+    a.state(SX, TOP + 3, "state", w=SEW, h=eh)
+    a.link([(SX + SEW, ecy), (SI, ecy)])
+    a.impact(SI, TOP + 3, "impact", w=JS_W - SI, h=eh)
+    a.text(SX - 4, 0, JS_W - SX + 4, 9, "shared by 1, 2 and 3", T_SMALL, MUTED, align="c")
 
 
 SPECS = [
-    ("a", "Chain", "The impact of one pathway becomes a condition of the next.",
-     3 * P + AW * 2 + 30 + IMP, 46 + P + OH / 2, chain),
-    ("b", "Meet at the impact", "Several pathways reach the same impact and share nothing before it.",
-     78 + IMP, 40 + AH + 2 * P, meet_at_impact),
-    ("c", "Meet partway", "Pathways join at a step and share the steps after it.",
-     2 * AW + 8 + 2 * P + 6 + 12 - 5 + tw("state") + 16 + 10 + IMP + 10, 48 + AH + 2 * P, meet_partway),
+    ("a", "Chain", "The impact of one pathway becomes a condition of the next.", CH_W, 2 * H2, chain),
+    ("b", "Join at the impact", "Several pathways reach the same impact and share nothing before it.",
+     JI_W, 2 * H2, join_impact),
+    ("c", "Join at a shared step", "Pathways join at a step and share the steps after it.",
+     JS_W, TOP + 3 * H3, join_shared),
 ]
 
 if __name__ == "__main__":
-    top = 26
-    f = Fig(top + HEAD + AREA + 4)
-    legend(f, 4, [
-        (lambda x, y: (f.actor(x, y, "U"), AW)[1], "person's behavior"),
-        (lambda x, y: (f.actor(x, y, "A"), AW)[1], "AI system's behavior"),
-        (lambda x, y: (f.state(x, y - 1, "state"), tw("state") + 16)[1], "state of the person"),
-        (lambda x, y: (f.cond(x, y, "C"), AW)[1], "condition"),
-        (lambda x, y: (f.frame(x, y - 1, 18, 15, dash=True), 18)[1], "steps of one pathway only"),
-    ])
-    panels(f, SPECS, 3, top, W, HEAD, AREA)
+    top = 48
+    f = N(top + HEAD + AREA + 4)
+    rows = [[("U", "person's behavior"), ("A", "AI system's behavior"), ("state", "state of the person"),
+             ("impact", "impact, harm or benefit not stated")],
+            [("link", "leads to (evidence not rated)"), ("guard", "the link holds only if C is true")],
+            [("rows", "one row per pathway, numbered at its first step; a step drawn across rows is one they share")]]
+    for k, items in enumerate(rows):
+        assert key(f, 3 + 14 * k, items) <= PAGE_W, k
+    for s in SPECS:
+        assert s[3] <= W, (s[0], s[3])
+    panels(f, SPECS, 3, top, W, HEAD, AREA, gap_x=16)
     export(f.save("pathway_connections"))

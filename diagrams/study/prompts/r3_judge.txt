@@ -1,0 +1,26 @@
+You are a visualization researcher who studies diagram notations (Moody's Physics of Notations, Bertin, Tufte) and reviews figures for CHI and VIS. A paper about how an AI system's behavior in a conversation can affect the person using it has settled on one notation for its six figures. Review the notation as applied.
+
+Open these images with the Read tool: first the notation's token sheet, /tmp/study/r3/token_sheet.png, then the six figures:
+  /tmp/study/r3/framework.png, /tmp/study/r3/propositions.png, /tmp/study/r3/pathway_shapes.png,
+  /tmp/study/r3/pathway_connections.png, /tmp/study/r3/conditions.png, /tmp/study/r3/worked_example.png
+Grayscale versions exist with _gray before .png, and deuteranopia simulations with _deutan before .png, if you want to check them. Do not open any other file, run commands or search the web.
+
+The authors chose these forms:
+1. who acts: an orange box for the person (U), a blue box for the AI system (A)
+2. the AI system's box: blue fill, black text
+3. what is in the transcript: a gray band behind it
+4. a state of the person: an ellipse
+5. an impact: a double outline with a light red tint and a cross for harm, a light teal tint and a check mark for benefit
+6. when an impact happens: columns headed "During the conversation" and "Later", or the word where a figure has no timeline
+7. a condition: [if C] written on the link it governs, plus a line for the people the claim says nothing about
+8. evidence: a solid, dashed or dotted link, with the word on any link that is not supported; supported links are ink, the others gray; line weight is kept for strength
+9. pathways that share steps: a row per pathway, and a shared step spans the rows
+10. people: filled dots for one group, hollow for the other
+
+J1. For each of the ten forms, is it applied the same way in every figure where it appears? Name each exception by figure and panel.
+J2. Which elements could mislead a reader? Be specific: figure, panel, element, and the likely misreading.
+J3. Does the evidence encoding (8) hold up, in color, in grayscale and at a glance? Where could it be misread?
+J4. Four figures rate no evidence and draw plain solid links. Would a reader who has seen the framework figure read those solid links as "supported"? What, if anything, would you change?
+J5. List up to six changes, most important first, each in one sentence.
+
+Reply in under 900 words, each answer starting with its code.
