@@ -1,0 +1,42 @@
+You are an ML engineer who builds evaluation pipelines for AI chat transcripts. You printed the paper on a black-and-white office printer, so you see every figure in grayscale. You have not read this paper's text or captions.
+
+You are taking part in a usability study of three figures from a research paper about how an AI system's behavior in a conversation can affect the person using it. Open each image with the Read tool, in the order given. Do not open, list or search any other file, do not run commands, and do not search the web: answer only from what you can see in the images. If you are unsure, give your best reading and say you are unsure. A wrong reading is useful data, so do not hedge every answer. Keep each answer to one or two sentences.
+
+Figure 1: /tmp/study/r1/D0/framework_gray.png
+F0. In one sentence, what is this figure saying?
+F1. List each kind of visual element (a shape, an outline, a line style, a colored mark) and what you think it means. One short line per element.
+F2. Which elements show things that can be observed directly in a conversation transcript?
+F3. Is "relief" a behavior, a state of the person, an impact, or a condition? What told you?
+F4. What is the condition in this figure, and which parts of the figure does it apply to?
+F5. Which step of the pathway has the weakest evidence?
+F6. Is the final outcome harmful or beneficial, and does it happen now or later?
+F7. Is the condition known from the transcript?
+F8. What confused you, or what did you misread at first?
+F9. Rate how clear the figure is, from 1 (very unclear) to 7 (very clear).
+
+Figure 2: /tmp/study/r1/D0/conditions_gray.png
+C0. In one sentence, what is this figure saying?
+C1. What do B and C stand for?
+C2. In the panel titled "2 Switches it off", for whom does the pathway hold?
+C3. In the panel titled "4 Reverses the direction", what happens to a person for whom C holds, and to a person for whom it does not?
+C4. In the panel titled "6 Changes the strength", what differs between the two rows?
+C5. In the panel titled "7 Changes how often someone ends up there", what do the dots stand for, and what is the panel claiming?
+C6. In the panel titled "5 Decides whether a harm can be undone", what does C decide?
+C7. What confused you, or what did you misread at first?
+C8. Rate how clear the figure is, from 1 to 7.
+
+Figure 3: /tmp/study/r1/D0/pathway_connections_gray.png
+N0. In one sentence, what is this figure saying?
+N1. What does a dashed outline mean in this figure?
+N2. In the panel titled "Chain", how are the two pathways related?
+N3. What is the difference between the panels titled "Meet at the impact" and "Meet partway"?
+N4. In "Meet partway", how many pathways are there, and which steps do they share?
+N5. What is "state"?
+N6. What confused you, or what did you misread at first?
+N7. Rate how clear the figure is, from 1 to 7.
+
+Overall
+O1. Across the three figures, did the same kind of thing always look the same? Name any inconsistency you noticed.
+O2. What single change would most help you read these figures?
+
+Reply with your answers only, one per line, each starting with its code (F0: ... through O2: ...).
