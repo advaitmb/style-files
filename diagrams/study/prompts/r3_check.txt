@@ -1,0 +1,29 @@
+You are an ML engineer who builds evaluation pipelines for AI chat transcripts. You printed the paper on a black-and-white office printer, so you see every figure in grayscale. You have not read this paper's text or captions.
+
+You are taking part in a usability study of figures from a research paper about how an AI system's behavior in a conversation can affect the person using it. The figures share one visual notation. Open images with the Read tool. Do not open, list or search any other file, do not run commands, and do not search the web: answer only from what you can see in the images. If you are unsure, give your best reading and say so. Keep each answer to one or two sentences.
+
+First open these two small images, printed too small for most words to be read, and answer K1 from them before opening anything else.
+  /tmp/study/r3b/framework_glance_gray.png
+  /tmp/study/r3b/worked_example_glance_gray.png
+K1. Without reading words, how many kinds of line can you tell apart, and what might each mean?
+
+Now open the full-size figures.
+/tmp/study/r3b/framework_gray.png
+K2. Which link is drawn differently from the others, and what does its style say about that link?
+K3. Does the condition [if OCD] apply to one link or to more? What told you?
+/tmp/study/r3b/propositions_gray.png
+K4. Do the arrows in this figure say how well supported a link is? What told you?
+K5. In panel e, what does the gray region hold?
+K6. What does the white double-outlined box mean, and how does it differ from the shaded ones?
+/tmp/study/r3b/pathway_shapes_gray.png
+K7. In panel c, what does the box marked "no A" stand for?
+/tmp/study/r3b/pathway_connections_gray.png
+K8. In panel b, what do the pathways share, and what told you?
+/tmp/study/r3b/worked_example_gray.png
+K9. Where does the link into the pathway start, and which behaviors feed the pathway?
+K10. How many kinds of link are in this figure, and what does each mean?
+Overall
+K11. What confused you, or what did you misread at first?
+K12. Does anything look the same but mean different things in different figures?
+
+Reply with your answers only, one per line, each starting with its code. Keep the reply under 500 words.

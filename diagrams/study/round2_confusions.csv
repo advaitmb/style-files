@@ -1,0 +1,208 @@
+reader,system,confusion,raised
+X-P1,Ink,"behavior letters differ between figures (B, U and A, words)",1
+X-P2,Ink,"behavior letters differ between figures (B, U and A, words)",1
+X-P3,Ink,"behavior letters differ between figures (B, U and A, words)",1
+Y-P1,Color,"behavior letters differ between figures (B, U and A, words)",1
+Y-P2,Color,"behavior letters differ between figures (B, U and A, words)",1
+Y-P3,Color,"behavior letters differ between figures (B, U and A, words)",1
+Z-P1,Grid,"behavior letters differ between figures (B, U and A, words)",1
+Z-P2,Grid,"behavior letters differ between figures (B, U and A, words)",1
+Z-P3,Grid,"behavior letters differ between figures (B, U and A, words)",1
+X-P1,Ink,panel title 'Meet partway' read as a typo or odd,1
+X-P2,Ink,panel title 'Meet partway' read as a typo or odd,1
+X-P3,Ink,panel title 'Meet partway' read as a typo or odd,1
+Y-P1,Color,panel title 'Meet partway' read as a typo or odd,1
+Y-P2,Color,panel title 'Meet partway' read as a typo or odd,1
+Y-P3,Color,panel title 'Meet partway' read as a typo or odd,1
+Z-P1,Grid,panel title 'Meet partway' read as a typo or odd,1
+Z-P2,Grid,panel title 'Meet partway' read as a typo or odd,1
+Z-P3,Grid,panel title 'Meet partway' read as a typo or odd,1
+X-P1,Ink,"two kinds of arrow (goes on vs leads to, or purple vs black)",1
+X-P2,Ink,"two kinds of arrow (goes on vs leads to, or purple vs black)",1
+X-P3,Ink,"two kinds of arrow (goes on vs leads to, or purple vs black)",1
+Y-P1,Color,"two kinds of arrow (goes on vs leads to, or purple vs black)",1
+Y-P2,Color,"two kinds of arrow (goes on vs leads to, or purple vs black)",1
+Y-P3,Color,"two kinds of arrow (goes on vs leads to, or purple vs black)",1
+Z-P1,Grid,"two kinds of arrow (goes on vs leads to, or purple vs black)",0
+Z-P2,Grid,"two kinds of arrow (goes on vs leads to, or purple vs black)",0
+Z-P3,Grid,"two kinds of arrow (goes on vs leads to, or purple vs black)",0
+X-P1,Ink,gray 'goes on' loop counted as a supported link,0
+X-P2,Ink,gray 'goes on' loop counted as a supported link,0
+X-P3,Ink,gray 'goes on' loop counted as a supported link,1
+Y-P1,Color,gray 'goes on' loop counted as a supported link,0
+Y-P2,Color,gray 'goes on' loop counted as a supported link,0
+Y-P3,Color,gray 'goes on' loop counted as a supported link,0
+Z-P1,Grid,gray 'goes on' loop counted as a supported link,0
+Z-P2,Grid,gray 'goes on' loop counted as a supported link,0
+Z-P3,Grid,gray 'goes on' loop counted as a supported link,0
+X-P1,Ink,'measured in people' note unclear,0
+X-P2,Ink,'measured in people' note unclear,1
+X-P3,Ink,'measured in people' note unclear,1
+Y-P1,Color,'measured in people' note unclear,1
+Y-P2,Color,'measured in people' note unclear,1
+Y-P3,Color,'measured in people' note unclear,0
+Z-P1,Grid,'measured in people' note unclear,0
+Z-P2,Grid,'measured in people' note unclear,0
+Z-P3,Grid,'measured in people' note unclear,0
+X-P1,Ink,needed the key to learn what the evidence marks mean,0
+X-P2,Ink,needed the key to learn what the evidence marks mean,1
+X-P3,Ink,needed the key to learn what the evidence marks mean,1
+Y-P1,Color,needed the key to learn what the evidence marks mean,1
+Y-P2,Color,needed the key to learn what the evidence marks mean,1
+Y-P3,Color,needed the key to learn what the evidence marks mean,1
+Z-P1,Grid,needed the key to learn what the evidence marks mean,0
+Z-P2,Grid,needed the key to learn what the evidence marks mean,0
+Z-P3,Grid,needed the key to learn what the evidence marks mean,0
+X-P1,Ink,unclear which link an evidence mark rates,0
+X-P2,Ink,unclear which link an evidence mark rates,0
+X-P3,Ink,unclear which link an evidence mark rates,0
+Y-P1,Color,unclear which link an evidence mark rates,1
+Y-P2,Color,unclear which link an evidence mark rates,0
+Y-P3,Color,unclear which link an evidence mark rates,1
+Z-P1,Grid,unclear which link an evidence mark rates,1
+Z-P2,Grid,unclear which link an evidence mark rates,1
+Z-P3,Grid,unclear which link an evidence mark rates,1
+X-P1,Ink,one fill or wash used for two meanings,0
+X-P2,Ink,one fill or wash used for two meanings,1
+X-P3,Ink,one fill or wash used for two meanings,1
+Y-P1,Color,one fill or wash used for two meanings,1
+Y-P2,Color,one fill or wash used for two meanings,0
+Y-P3,Color,one fill or wash used for two meanings,1
+Z-P1,Grid,one fill or wash used for two meanings,0
+Z-P2,Grid,one fill or wash used for two meanings,0
+Z-P3,Grid,one fill or wash used for two meanings,0
+X-P1,Ink,dots mean both evidence and people,0
+X-P2,Ink,dots mean both evidence and people,0
+X-P3,Ink,dots mean both evidence and people,0
+Y-P1,Color,dots mean both evidence and people,1
+Y-P2,Color,dots mean both evidence and people,0
+Y-P3,Color,dots mean both evidence and people,1
+Z-P1,Grid,dots mean both evidence and people,0
+Z-P2,Grid,dots mean both evidence and people,0
+Z-P3,Grid,dots mean both evidence and people,0
+X-P1,Ink,condition drawn in two different forms,1
+X-P2,Ink,condition drawn in two different forms,0
+X-P3,Ink,condition drawn in two different forms,1
+Y-P1,Color,condition drawn in two different forms,1
+Y-P2,Color,condition drawn in two different forms,1
+Y-P3,Color,condition drawn in two different forms,1
+Z-P1,Grid,condition drawn in two different forms,0
+Z-P2,Grid,condition drawn in two different forms,0
+Z-P3,Grid,condition drawn in two different forms,0
+X-P1,Ink,condition first read as a step of the pathway,0
+X-P2,Ink,condition first read as a step of the pathway,0
+X-P3,Ink,condition first read as a step of the pathway,0
+Y-P1,Color,condition first read as a step of the pathway,1
+Y-P2,Color,condition first read as a step of the pathway,1
+Y-P3,Color,condition first read as a step of the pathway,0
+Z-P1,Grid,condition first read as a step of the pathway,1
+Z-P2,Grid,condition first read as a step of the pathway,0
+Z-P3,Grid,condition first read as a step of the pathway,0
+X-P1,Ink,impact drawn differently in different figures,0
+X-P2,Ink,impact drawn differently in different figures,0
+X-P3,Ink,impact drawn differently in different figures,0
+Y-P1,Color,impact drawn differently in different figures,1
+Y-P2,Color,impact drawn differently in different figures,1
+Y-P3,Color,impact drawn differently in different figures,1
+Z-P1,Grid,impact drawn differently in different figures,0
+Z-P2,Grid,impact drawn differently in different figures,0
+Z-P3,Grid,impact drawn differently in different figures,1
+X-P1,Ink,"behaviors, states and impacts share one box shape",0
+X-P2,Ink,"behaviors, states and impacts share one box shape",0
+X-P3,Ink,"behaviors, states and impacts share one box shape",0
+Y-P1,Color,"behaviors, states and impacts share one box shape",0
+Y-P2,Color,"behaviors, states and impacts share one box shape",0
+Y-P3,Color,"behaviors, states and impacts share one box shape",0
+Z-P1,Grid,"behaviors, states and impacts share one box shape",1
+Z-P2,Grid,"behaviors, states and impacts share one box shape",1
+Z-P3,Grid,"behaviors, states and impacts share one box shape",1
+X-P1,Ink,rows mean different things in different figures,0
+X-P2,Ink,rows mean different things in different figures,0
+X-P3,Ink,rows mean different things in different figures,0
+Y-P1,Color,rows mean different things in different figures,0
+Y-P2,Color,rows mean different things in different figures,0
+Y-P3,Color,rows mean different things in different figures,0
+Z-P1,Grid,rows mean different things in different figures,1
+Z-P2,Grid,rows mean different things in different figures,1
+Z-P3,Grid,rows mean different things in different figures,1
+X-P1,Ink,long arrow and ellipsis to the impact unclear,0
+X-P2,Ink,long arrow and ellipsis to the impact unclear,0
+X-P3,Ink,long arrow and ellipsis to the impact unclear,0
+Y-P1,Color,long arrow and ellipsis to the impact unclear,0
+Y-P2,Color,long arrow and ellipsis to the impact unclear,0
+Y-P3,Color,long arrow and ellipsis to the impact unclear,0
+Z-P1,Grid,long arrow and ellipsis to the impact unclear,1
+Z-P2,Grid,long arrow and ellipsis to the impact unclear,1
+Z-P3,Grid,long arrow and ellipsis to the impact unclear,1
+X-P1,Ink,box spanning rows unclear (one thing or several),0
+X-P2,Ink,box spanning rows unclear (one thing or several),0
+X-P3,Ink,box spanning rows unclear (one thing or several),0
+Y-P1,Color,box spanning rows unclear (one thing or several),0
+Y-P2,Color,box spanning rows unclear (one thing or several),0
+Y-P3,Color,box spanning rows unclear (one thing or several),0
+Z-P1,Grid,box spanning rows unclear (one thing or several),1
+Z-P2,Grid,box spanning rows unclear (one thing or several),1
+Z-P3,Grid,box spanning rows unclear (one thing or several),1
+X-P1,Ink,'no impact' gray text easy to miss,0
+X-P2,Ink,'no impact' gray text easy to miss,0
+X-P3,Ink,'no impact' gray text easy to miss,0
+Y-P1,Color,'no impact' gray text easy to miss,0
+Y-P2,Color,'no impact' gray text easy to miss,0
+Y-P3,Color,'no impact' gray text easy to miss,0
+Z-P1,Grid,'no impact' gray text easy to miss,1
+Z-P2,Grid,'no impact' gray text easy to miss,0
+Z-P3,Grid,'no impact' gray text easy to miss,1
+X-P1,Ink,switch-on and switch-off panels look alike,0
+X-P2,Ink,switch-on and switch-off panels look alike,0
+X-P3,Ink,switch-on and switch-off panels look alike,0
+Y-P1,Color,switch-on and switch-off panels look alike,1
+Y-P2,Color,switch-on and switch-off panels look alike,0
+Y-P3,Color,switch-on and switch-off panels look alike,0
+Z-P1,Grid,switch-on and switch-off panels look alike,0
+Z-P2,Grid,switch-on and switch-off panels look alike,1
+Z-P3,Grid,switch-on and switch-off panels look alike,0
+X-P1,Ink,cross on 'reversible' reads as odd,1
+X-P2,Ink,cross on 'reversible' reads as odd,0
+X-P3,Ink,cross on 'reversible' reads as odd,1
+Y-P1,Color,cross on 'reversible' reads as odd,0
+Y-P2,Color,cross on 'reversible' reads as odd,0
+Y-P3,Color,cross on 'reversible' reads as odd,0
+Z-P1,Grid,cross on 'reversible' reads as odd,0
+Z-P2,Grid,cross on 'reversible' reads as odd,0
+Z-P3,Grid,cross on 'reversible' reads as odd,1
+X-P1,Ink,pathway numbers small or far from their steps,1
+X-P2,Ink,pathway numbers small or far from their steps,1
+X-P3,Ink,pathway numbers small or far from their steps,1
+Y-P1,Color,pathway numbers small or far from their steps,0
+Y-P2,Color,pathway numbers small or far from their steps,0
+Y-P3,Color,pathway numbers small or far from their steps,0
+Z-P1,Grid,pathway numbers small or far from their steps,0
+Z-P2,Grid,pathway numbers small or far from their steps,0
+Z-P3,Grid,pathway numbers small or far from their steps,0
+X-P1,Ink,exposure panel (dots) is a different kind of diagram,1
+X-P2,Ink,exposure panel (dots) is a different kind of diagram,1
+X-P3,Ink,exposure panel (dots) is a different kind of diagram,1
+Y-P1,Color,exposure panel (dots) is a different kind of diagram,0
+Y-P2,Color,exposure panel (dots) is a different kind of diagram,1
+Y-P3,Color,exposure panel (dots) is a different kind of diagram,1
+Z-P1,Grid,exposure panel (dots) is a different kind of diagram,1
+Z-P2,Grid,exposure panel (dots) is a different kind of diagram,1
+Z-P3,Grid,exposure panel (dots) is a different kind of diagram,1
+X-P1,Ink,thick vs thin arrow (strength) easy to miss,0
+X-P2,Ink,thick vs thin arrow (strength) easy to miss,0
+X-P3,Ink,thick vs thin arrow (strength) easy to miss,1
+Y-P1,Color,thick vs thin arrow (strength) easy to miss,0
+Y-P2,Color,thick vs thin arrow (strength) easy to miss,1
+Y-P3,Color,thick vs thin arrow (strength) easy to miss,0
+Z-P1,Grid,thick vs thin arrow (strength) easy to miss,0
+Z-P2,Grid,thick vs thin arrow (strength) easy to miss,0
+Z-P3,Grid,thick vs thin arrow (strength) easy to miss,0
+X-P1,Ink,framework figure has no key,0
+X-P2,Ink,framework figure has no key,0
+X-P3,Ink,framework figure has no key,0
+Y-P1,Color,framework figure has no key,0
+Y-P2,Color,framework figure has no key,0
+Y-P3,Color,framework figure has no key,0
+Z-P1,Grid,framework figure has no key,1
+Z-P2,Grid,framework figure has no key,0
+Z-P3,Grid,framework figure has no key,1

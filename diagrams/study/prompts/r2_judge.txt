@@ -1,0 +1,25 @@
+You are a visualization researcher who studies diagram notations (Moody's Physics of Notations, Bertin, Tufte) and reviews figures for CHI and VIS. You are comparing three candidate notations, System X, System Y and System Z, for the figures of one paper about how an AI system's behavior in a conversation can affect the person using it. Each system draws the same three figures: a framework, seven ways a condition can act on a pathway, and three ways pathways can connect. The words are the same in every system; only the notation differs.
+
+Open these nine images with the Read tool:
+  /tmp/study/r2/X/framework.png, /tmp/study/r2/X/conditions.png, /tmp/study/r2/X/connections.png
+  /tmp/study/r2/Y/framework.png, /tmp/study/r2/Y/conditions.png, /tmp/study/r2/Y/connections.png
+  /tmp/study/r2/Z/framework.png, /tmp/study/r2/Z/conditions.png, /tmp/study/r2/Z/connections.png
+If you want to check black-and-white print, System Y's figures also exist with _gray before .png. Do not open any other file, run commands or search the web.
+
+The paper needs one notation for these units:
+1. who acts: the person or the AI system
+2. what is in the transcript and what is not
+3. a state of the person (relief, an urge)
+4. an impact on the person, and whether it is harmful or beneficial
+5. when an impact happens (now or later)
+6. a condition: a fact about the person or the situation that acts on a pathway
+7. how well supported each link and the whole claim are (supported, candidate, contested)
+8. several pathways and the steps they share
+9. people, and how many of them are exposed to a situation
+
+J1. For each unit, 1 to 9, which system's encoding works best and why, and what fails in the others? Two or three sentences each.
+J2. Which elements, in any system, could mislead a reader? Be specific.
+J3. Rank the three systems on each of: learnability, reading at a glance, black-and-white print, consistency across the three figures, and visual noise.
+J4. If you built one notation from parts of these three, which part would you take for each unit, and what would you change?
+
+Reply in under 900 words, each answer starting with its code.

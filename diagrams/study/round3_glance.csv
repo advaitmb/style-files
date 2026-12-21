@@ -1,0 +1,41 @@
+reader,view,unit,named
+P1,color,"person vs AI system, by fill",1
+P2,color,"person vs AI system, by fill",1
+P3,grayscale,"person vs AI system, by fill",1
+P4,deuteranopia,"person vs AI system, by fill",1
+P1,color,"state of the person, ellipse",1
+P2,color,"state of the person, ellipse",1
+P3,grayscale,"state of the person, ellipse",1
+P4,deuteranopia,"state of the person, ellipse",1
+P1,color,"impact, double outline",1
+P2,color,"impact, double outline",1
+P3,grayscale,"impact, double outline",1
+P4,deuteranopia,"impact, double outline",1
+P1,color,harm vs benefit,1
+P2,color,harm vs benefit,1
+P3,grayscale,harm vs benefit,0
+P4,deuteranopia,harm vs benefit,1
+P1,color,"in the transcript, gray band",1
+P2,color,"in the transcript, gray band",1
+P3,grayscale,"in the transcript, gray band",1
+P4,deuteranopia,"in the transcript, gray band",1
+P1,color,"during vs later, columns",1
+P2,color,"during vs later, columns",1
+P3,grayscale,"during vs later, columns",1
+P4,deuteranopia,"during vs later, columns",1
+P1,color,"evidence, line style",1
+P2,color,"evidence, line style",1
+P3,grayscale,"evidence, line style",1
+P4,deuteranopia,"evidence, line style",1
+P1,color,"condition, brackets on a link",1
+P2,color,"condition, brackets on a link",1
+P3,grayscale,"condition, brackets on a link",1
+P4,deuteranopia,"condition, brackets on a link",1
+P1,color,"pathways, rows",1
+P2,color,"pathways, rows",1
+P3,grayscale,"pathways, rows",1
+P4,deuteranopia,"pathways, rows",1
+P1,color,"people, dots",1
+P2,color,"people, dots",1
+P3,grayscale,"people, dots",1
+P4,deuteranopia,"people, dots",1

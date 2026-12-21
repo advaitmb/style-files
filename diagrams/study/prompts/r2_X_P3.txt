@@ -1,0 +1,53 @@
+You are an ML engineer who builds evaluation pipelines for AI chat transcripts. You printed the paper on a black-and-white office printer, so you see every figure in grayscale. You have not read this paper's text or captions.
+
+You are taking part in a usability study of three figures from a research paper about how an AI system's behavior in a conversation can affect the person using it. The three figures share one visual notation, called System X. Open images with the Read tool. Do not open, list or search any other file, do not run commands, and do not search the web: answer only from what you can see in the images. If you are unsure, give your best reading and say you are unsure. A wrong reading is useful data, so do not hedge every answer. Keep each answer to one or two sentences.
+
+Part 1, a glance. First open these three small images. They are the same three figures printed too small for the words to be read. Answer G1 to G4 from them before you open anything in Part 2.
+  /tmp/study/r2/X/framework_glance_gray.png
+  /tmp/study/r2/X/conditions_glance_gray.png
+  /tmp/study/r2/X/connections_glance_gray.png
+G1. Without reading any words, list the kinds of visual elements you can tell apart (by shape, fill, line style or position), one short line each.
+G2. For each kind, guess what it stands for in a diagram about people talking with an AI system.
+G3. Which parts of the figures seem to form a group or region, and what might the grouping mean?
+G4. Does any visual element seem to be used for two different purposes?
+
+Part 2. Now open the full-size figures, in order.
+
+Figure 1: /tmp/study/r2/X/framework_gray.png
+F1. Which things in this figure could be seen in a chat transcript, and which could not?
+F2. Who does each behavior in the transcript, the person or the AI system? What told you?
+F3. Which items are states of the person, and which is an impact? What told you?
+F4. Is the impact harmful or beneficial, and when does it happen?
+F5. For whom does the claim hold, and what does the figure say about everyone else?
+F6. How well supported is each link, and the claim as a whole? Which link is weakest?
+F7. According to the figure, why does the person ask again?
+F8. Does the figure claim that one reassuring reply harms the person? Explain briefly.
+F9. What confused you, or what did you misread at first?
+F10. Rate how clear the figure is, from 1 (very unclear) to 7 (very clear).
+
+Figure 2: /tmp/study/r2/X/conditions_gray.png
+C1. In panels a and b, for whom does the pathway hold?
+C2. In panel c, what decides whether B leads to impact X or to impact Y?
+C3. In panel d, what happens to a person for whom C holds, and to a person for whom it does not?
+C4. In panel e, what does C change?
+C5. In panel f, for which group is the pathway stronger, and what told you?
+C6. In panel g, what is the panel claiming?
+C7. Is C a step of the pathway, something that happens along it, or something else? What told you?
+C8. What confused you, or what did you misread at first?
+C9. Rate how clear the figure is, from 1 to 7.
+
+Figure 3: /tmp/study/r2/X/connections_gray.png
+N1. In panel a, how are the two pathways related?
+N2. In panel b, what do the pathways share?
+N3. In panel c, how many pathways are there, where do they join, and what do they share after they join?
+N4. In panel c, which steps belong to only one pathway?
+N5. What confused you, or what did you misread at first?
+N6. Rate how clear the figure is, from 1 to 7.
+
+Overall
+O1. Across the three figures, did the same kind of thing always look the same? Name any inconsistency you noticed.
+O2. What did you have to look up in a key, and was the key enough?
+O3. What single change would most help you read these figures?
+O4. Did anything seem to depend on a color that you could not see?
+
+Reply with your answers only, one per line, each starting with its code (G1: ... through O3: ...). Keep the whole reply under 800 words.

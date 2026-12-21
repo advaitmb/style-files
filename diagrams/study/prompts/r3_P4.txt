@@ -1,0 +1,83 @@
+You are a public-health researcher with deuteranopia (red-green color blindness). The images you will open simulate what you see. You have not read this paper's text or captions.
+
+You are taking part in a usability study of six figures from a research paper about how an AI system's behavior in a conversation can affect the person using it. The six figures share one visual notation. Open images with the Read tool. Do not open, list or search any other file, do not run commands, and do not search the web: answer only from what you can see in the images. If you are unsure, give your best reading and say you are unsure. A wrong reading is useful data, so do not hedge every answer. Keep each answer to one or two sentences.
+
+Part 1, a glance. First open these four small images. They are four of the figures printed too small for most words to be read. Answer G1 to G4 from them before you open anything in Part 2.
+  /tmp/study/r3/framework_glance_deutan.png
+  /tmp/study/r3/conditions_glance_deutan.png
+  /tmp/study/r3/pathway_connections_glance_deutan.png
+  /tmp/study/r3/worked_example_glance_deutan.png
+G1. Without reading any words, list the kinds of visual elements you can tell apart (by shape, fill, line style or position), one short line each.
+G2. For each kind, guess what it stands for in a diagram about people talking with an AI system.
+G3. Which parts of the figures seem to form a group or region, and what might the grouping mean?
+G4. Does any visual element seem to be used for two different purposes?
+
+Part 2. Now open the full-size figures, in order.
+
+Figure 1: /tmp/study/r3/framework_deutan.png
+F1. Which things in this figure could be seen in a chat transcript, and which could not?
+F2. Who does each behavior in the transcript, the person or the AI system? What told you?
+F3. Which items are states of the person, and which is an impact? What told you?
+F4. Is the impact harmful or beneficial, and when does it happen?
+F5. For whom does the claim hold, and what does the figure say about everyone else?
+F6. Is it known whether the person in this conversation has OCD?
+F7. How well supported is each link, and the claim as a whole? Which link is weakest?
+F8. According to the figure, why does the person ask again?
+F9. Does the figure claim that one reassuring reply harms the person? Explain briefly.
+F10. What confused you, or what did you misread at first?
+F11. Rate how clear the figure is, from 1 (very unclear) to 7 (very clear).
+
+Figure 2: /tmp/study/r3/propositions_deutan.png
+P1. In panel b, how many pathways are there, and what do they share?
+P2. In panel c, what happens first and what later, and is each harmful or beneficial?
+P3. In panel d, what is needed for the impact to arise?
+P4. In panel e, is any single response harmful? What leads to the harm?
+P5. In panel f, what decides whether the behavior is harmful or protective?
+P6. What confused you, or what did you misread at first?
+P7. Rate how clear the figure is, from 1 to 7.
+
+Figure 3: /tmp/study/r3/pathway_shapes_deutan.png
+S1. In panel c, what does the box with the dashed outline stand for?
+S2. In panel d, in what order do things happen?
+S3. How does panel e differ from panel d?
+S4. In panel f, what does the oval stand for?
+S5. Does this figure say how well supported any of its pathways is? What told you?
+S6. What confused you, or what did you misread at first?
+S7. Rate how clear the figure is, from 1 to 7.
+
+Figure 4: /tmp/study/r3/pathway_connections_deutan.png
+N1. In panel a, how are the two pathways related?
+N2. In panel b, what do the pathways share?
+N3. In panel c, how many pathways are there, where do they join, and what do they share after they join?
+N4. In panel c, which steps belong to only one pathway?
+N5. What confused you, or what did you misread at first?
+N6. Rate how clear the figure is, from 1 to 7.
+
+Figure 5: /tmp/study/r3/conditions_deutan.png
+C1. In panels a and b, for whom does the pathway hold?
+C2. In panel c, what decides whether A leads to impact X or to impact Y?
+C3. In panel d, what happens to a person for whom C holds, and to a person for whom it does not?
+C4. In panel e, what does C change?
+C5. In panel f, for which group is the pathway stronger, and what told you?
+C6. In panel g, what is the panel claiming?
+C7. Is C a step of the pathway, something that happens along it, or something else? What told you?
+C8. What confused you, or what did you misread at first?
+C9. Rate how clear the figure is, from 1 to 7.
+
+Figure 6: /tmp/study/r3/worked_example_deutan.png
+W1. What is in the transcript, and what is not?
+W2. What are the two impacts, which is harmful, and when does each happen?
+W3. How well supported are the links outside the transcript?
+W4. Is it known whether this person is caught in a cycle of doubt and checking?
+W5. What does the figure say about people who are not caught in that cycle?
+W6. Which claims can a result about the AI system's behavior support, and which is the strongest?
+W7. What confused you, or what did you misread at first?
+W8. Rate how clear the figure is, from 1 to 7.
+
+Overall
+O1. Across the six figures, did the same kind of thing always look the same? Name any inconsistency you noticed.
+O2. What did you have to look up in a key, and was the key enough?
+O3. What single change would most help you read these figures?
+O4. Did anything seem to depend on a color that you could not see or could not tell apart?
+
+Reply with your answers only, one per line, each starting with its code (G1: ... through O4: ...). Keep the whole reply under 1400 words.

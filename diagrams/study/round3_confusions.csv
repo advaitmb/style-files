@@ -1,0 +1,28 @@
+confusion,P1,P2,P3,P4,readers,reviewer,change
+"solid links in figures that rate no evidence: does the style mean anything, is it supported?",1,1,1,1,4,1,key: leads to (evidence not rated)
+dotted (contested) hard to tell from dashed or solid,1,1,1,1,4,1,"round dots, 3 widths apart"
+"white impact beside tinted ones: inconsistent, or read as no impact",1,1,1,1,4,1,"key: impact, harm or benefit not stated"
+worked example: dashed bracket into the pathway hard to follow,1,1,1,1,4,1,"one link, from the band"
+agreement panel (bars) is a different kind of figure; what the bars measure,1,1,1,1,4,1,axis says illustrative
+exposure panel (dots) is the hardest; a different kind of claim,1,1,1,1,4,1,none: all answered C6 right
+rows and steps spanning rows needed the key,1,1,1,1,4,0,shared by 1 and 2 on connections b
+loop panel: the arrow to the impact leaves the loop's side; looks like the turns panel,1,1,1,1,4,0,none
+dashed box (did not occur) vs dashed line (candidate),1,0,1,1,3,1,white box named no A
+does the arrow from the urge mean it causes the next ask?,0,1,1,1,3,1,none: all answered F8 right
+key shows candidate but no link is candidate; what 'Whole claim: candidate' means,1,1,1,0,3,1,none: the caption says it
+asterisk on claim 3,1,1,1,0,3,0,"note under the claim, no asterisk"
+"switch-on vs switch-off, or lasting vs passing harm, are subtle",1,1,1,0,3,0,none
+ellipse or impact stretched across rows looks like a different shape,0,1,1,0,2,1,none
+fills of different units look alike in gray or deuteranopia,0,0,1,1,2,0,"person's orange deepened to #f8cda3, 8 L* below the band"
+harm vs benefit told apart by the marks and words more than the tint,0,1,0,1,2,0,none: by design
+scope of [if OCD]: one link or the whole pathway,1,0,1,0,2,0,line under the figure: from this link on
+the key differs from figure to figure,1,0,1,0,2,0,same words for a unit in every key; each figure keys only what it uses
+"gray used for several things (band, text, links)",1,1,0,0,2,0,none
+"chain: the condition [if impact 1] sits on the arrow, not on impact 1",0,1,1,0,2,0,none
+"'+' is small, or 'both needed' unclear",1,0,1,0,2,0,none
+which dashed line goes to which impact (worked example),0,1,0,1,2,0,bracket removed
+relief is part of how this comes about: a link or a note?,0,0,1,0,1,1,none
+gray text or fill faint,0,1,0,0,1,0,none: gray text is 6.7:1 on white
+"accumulation band named 'Pattern across turns', not 'In the transcript'",0,0,0,0,0,1,renamed
+line weight for strength could read as emphasis,0,0,0,0,0,1,"none: one panel, with words"
+"condition wording varies ([only if C], [unless C], [if C = a])",0,0,0,0,0,1,none: intended
